@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test "Ça ou Ça" 💘</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #fff7f8;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #e84393; }
+    .question {
+      background: #ffeef3;
+      padding: 15px;
+      margin: 15px auto;
+      border-radius: 10px;
+      max-width: 600px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    button {
+      margin: 10px;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn1 { background: #fd79a8; color: white; }
+    .btn2 { background: #fab1a0; color: white; }
+    button:hover { transform: scale(1.05); }
+    #result { font-size: 1.3em; margin-top: 25px; }
+  </style>
+</head>
+<body>
+
+  <h1>💞 Test "Ça ou Ça" – Gars & Fille 💞</h1>
+  <p>Répondez séparément, puis comparez vos choix. Chaque réponse identique = 1 point 💖</p>
+
+  <div id="quiz"></div>
+  <button id="finish" style="background:#e84393;color:white;">Voir mes réponses</button>
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      ["Bisous rapides 💋", "Longs câlins 🤗"],
+      ["Se dire 'je t’aime' souvent ❤️", "Le montrer sans le dire 💬"],
+      ["Dispute explosive 💣", "Silence glacé 🧊"],
+      ["Netflix collés 🛋️", "Sortie surprise 🚗"],
+      ["Romantisme maladroit 🌹", "Humour constant 😄"],
+      ["Jeux de société 🎲", "Film et popcorn 🎬"],
+      ["Sport à deux 🏸", "Sieste coordonnée 💤"],
+      ["Chiller à la maison 🏠", "Partir à l’aventure 🗺️"],
+      ["Bricolage en duo 🔧", "Livraison express 🛵"],
+      ["Musique à fond 🎧", "Silence confortable 😌"],
+      ["Déjeuner au lit 🥐", "Souper au resto 🍝"],
+      ["Tacos 🌮", "Sushi 🍣"],
+      ["Poutine 🍟", "Salade 🥗"],
+      ["Café noir ☕", "Latté fancy 🥤"],
+      ["Cuisiner ensemble 👩‍🍳", "Se faire livrer 📱"],
+      ["Matin tranquille 🌅", "Nuit tardive 🌙"],
+      ["Rire jusqu’à en pleurer 😂", "Pleurer pour se libérer 😢"],
+      ["Plage 🏖️", "Montagne 🏔️"],
+      ["Calme intérieur 🧘", "Adrénaline pure ⚡"],
+      ["Planifier à fond 📅", "Improviser totalement 🎭"],
+      ["Vérité crue 💬", "Préserver la paix ☁️"],
+      ["Main en public 🤝", "Clin d’œil complice 😉"],
+      ["Amour fusionnel 💞", "Chacun son espace 🌿"],
+      ["Cadeaux spontanés 🎁", "Petits gestes 💌"],
+      ["Finir la phrase 🗣️", "Comprendre le regard 👀"]
+    ];
+
+    const quizDiv = document.getElementById('quiz');
+    const answers = [];
+
+    questions.forEach((pair, i) => {
+      const div = document.createElement('div');
+      div.className = 'question';
+      div.innerHTML = `
+        <h3>${i + 1}. Choisis :</h3>
+        <button class="btn1" onclick="choose(${i}, 1)">${pair[0]}</button>
+        <button class="btn2" onclick="choose(${i}, 2)">${pair[1]}</button>
+      `;
+      quizDiv.appendChild(div);
+    });
+
+    function choose(i, val) {
+      answers[i] = val;
+      const btns = quizDiv.children[i].querySelectorAll('button');
+      btns.forEach(b => b.style.opacity = 0.5);
+      btns[val - 1].style.opacity = 1;
+    }
+
+    document.getElementById('finish').addEventListener('click', () => {
+      const filled = answers.filter(Boolean).length;
+      if (filled < questions.length) {
+        alert(`Tu as répondu à ${filled}/${questions.length} questions. Termine avant de valider.`);
+        return;
+      }
+      let html = "<h2>📝 Tes réponses :</h2><ol>";
+      answers.forEach((a, i) => {
+        html += `<li>${a === 1 ? questions[i][0] : questions[i][1]}</li>`;
+      });
+      html += "</ol><p>Comparez vos réponses avec l’autre. 1 point par match 💖</p>";
+      document.getElementById('result').innerHTML = html;
+      window.scrollTo(0, document.body.scrollHeight);
+    });
+  </script>
+
+</body>
+</html>
